@@ -14,5 +14,13 @@
  * @returns {function}
  */
 module.exports.censorship = function censorship(forbidden) {
-  throw new Error('Not implemented'); // remove me and write a solution
+  const pattern = forbidden.map(word => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+
+  const forbiddenRegex = new RegExp(pattern, 'g');
+
+  return function (str) {
+    return str.replace(forbiddenRegex, match => {
+      return '*'.repeat(match.length);
+    });
+  };
 };

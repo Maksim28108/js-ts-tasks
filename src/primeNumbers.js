@@ -4,5 +4,25 @@
  * @returns {function}
  */
 module.exports.primeNumbers = function primeNumbers(highestNumber) {
-  throw new Error('Not implemented'); // remove me and write a solution
+  const isPrime = new Array(highestNumber + 1).fill(true);
+  isPrime[0] = false;
+  isPrime[1] = false;
+
+  for (let i = 2; i * i <= highestNumber; i++) {
+    if (isPrime[i]) {
+      for (let j = i * i; j <= highestNumber; j += i) {
+        isPrime[j] = false;
+      }
+    }
+  }
+
+  return function (min, max) {
+    const result = [];
+    for (let num = min; num <= max; num++) {
+      if (num >= 2 && num <= highestNumber && isPrime[num]) {
+        result.push(num);
+      }
+    }
+    return result;
+  };
 };

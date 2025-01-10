@@ -9,5 +9,8 @@
  * @returns {function}
  */
 module.exports.formatAddressWithOrder = function formatAddressWithOrder(order) {
-  throw new Error('Not implemented'); // remove me and write a solution
+  return function (addressObj = {}) {
+    const values = order.map(key => addressObj[key] ?? '');
+    return values.join(', ');
+  };
 };
