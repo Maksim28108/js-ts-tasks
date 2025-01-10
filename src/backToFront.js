@@ -5,5 +5,10 @@
  * @returns {string}
  */
 module.exports.backToFront = function backToFront(str, symbolsCount) {
-  throw new Error('Not implemented');
+  if (symbolsCount > str.length) {
+    symbolsCount = str.length;
+  }
+
+  const symbols = str.slice(-symbolsCount);
+  return symbols + str + symbols;
 };

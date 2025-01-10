@@ -4,5 +4,8 @@
  * @returns {number}
  */
 module.exports.digitsSum = function digitsSum(n) {
-  throw new Error('Not implemented'); // remove this line
+  return String(Math.abs(n))
+    .split('')
+    .map(Number)
+    .reduce((sum, digit) => sum + digit, 0);
 };

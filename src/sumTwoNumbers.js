@@ -5,5 +5,14 @@
  * @returns {number}
  */
 module.exports.sumTwoNumbers = function sumTwoNumbers(firstNumber, secondNumber) {
-  throw new Error('Not implemented');
+  const parseNumber = value =>
+    parseFloat(
+      String(value)
+        .replace(/[^0-9.\-]/g, '')
+        .trim()
+    );
+  const parsedFirst = parseNumber(firstNumber);
+  const parsedSecond = parseNumber(secondNumber);
+
+  return parsedFirst + parsedSecond;
 };
