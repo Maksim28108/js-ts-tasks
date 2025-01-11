@@ -4,5 +4,11 @@
  * @returns Promise
  */
 module.exports.race = function race(promisesArray) {
-  throw new Error('Not implemented'); // remove me and write your code
+  return new Promise((resolve, reject) => {
+    for (const promise of promisesArray) {
+      Promise.resolve(promise)
+        .then(resolve) // Разрешаем результат первого выполненного промиса
+        .catch(reject); // Отклоняем при первой ошибке
+    }
+  });
 };
