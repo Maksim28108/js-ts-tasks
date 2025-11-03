@@ -5,10 +5,10 @@
  * @returns {string}
  */
 module.exports.backToFront = function backToFront(str, symbolsCount) {
-  if (symbolsCount > str.length) {
-    symbolsCount = str.length;
-  }
+  if (symbolsCount <= 0) return str;
+  if (symbolsCount > str.length) return str;
+  if (symbolsCount === str.length) return str + str + str;
 
-  const symbols = str.slice(-symbolsCount);
-  return symbols + str + symbols;
+  const tail = str.slice(-symbolsCount);
+  return tail + str + tail;
 };
