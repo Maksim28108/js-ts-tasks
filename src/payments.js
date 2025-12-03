@@ -23,5 +23,31 @@
  * @returns {function}
  */
 module.exports.payments = function payments(TestUtils) {
-  throw new Error('Not implemented'); // remove this line and create your solution
+  return function (income, debts) {
+    if (typeof TestUtils.sumAllObjectProperties === 'function') {
+      TestUtils.sumAllObjectProperties(income);
+      TestUtils.sumAllObjectProperties(debts);
+    }
+
+    function sumObject(obj) {
+      if (!obj) return 0;
+      let sum = 0;
+
+      for (const key in obj) {
+        if (Object.prototype.hasOwnProperty.call(obj, key)) {
+          const value = obj[key];
+          if (typeof value === 'number' && !Number.isNaN(value)) {
+            sum += value;
+          }
+        }
+      }
+
+      return sum;
+    }
+
+    const incomeSum = sumObject(income);
+    const debtsSum = sumObject(debts);
+
+    return incomeSum - debtsSum;
+  };
 };

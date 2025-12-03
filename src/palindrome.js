@@ -13,5 +13,11 @@
  * @returns {function}
  */
 module.exports.palindrome = function palindrome(TestUtils) {
-  throw new Error('Not implemented'); // remove this line and create your solution
+  return function (str) {
+    let s = String(str)
+      .toLowerCase()
+      .replace(/[^a-z0-9]/gi, '');
+
+    return TestUtils.isPalindrome.call({ str: s });
+  };
 };
